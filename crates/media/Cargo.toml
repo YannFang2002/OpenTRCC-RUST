@@ -1,0 +1,18 @@
+[package]
+name = "opentrcc-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+opentrcc-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+image.workspace = true
+gif.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+tempfile.workspace = true

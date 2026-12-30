@@ -1,0 +1,25 @@
+[package]
+name = "opentrcc-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "OpenTRCC-Rust"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+opentrcc-media = { path = "../media" }
+opentrcc-core = { path = "../core" }
+opentrcc-runtime = { path = "../runtime" }
+opentrcc-platform = { path = "../platform" }
+opentrcc-editor = { path = "../editor" }
+egui-winit.workspace = true
+winit.workspace = true
+windows-sys.workspace = true
+tempfile.workspace = true
+egui.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+image.workspace = true

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "game-320x240",
+  "name": "游戏",
+  "canvas": {
+    "width": 320,
+    "height": 240,
+    "background": {
+      "kind": "gradient",
+      "colors": [
+        "#08191B",
+        "#10262C"
+      ],
+      "angle": 45
+    }
+  },
+  "layers": [
+    {"type": "text", "id": "fps-label", "x": 16, "y": 12, "w": 140, "h": 20, "text": "游戏 FPS", "font": {"family": "Microsoft YaHei UI", "size": 15, "weight": 600}, "color": "#73E4D4", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "fps", "x": 16, "y": 32, "w": 195, "h": 91, "text": "{fps.current:0}", "font": {"family": "Segoe UI", "size": 64, "weight": 700}, "color": "#F2FAFC", "align": "left", "verticalAlign": "middle"},
+    {"type": "rect", "id": "low-card", "x": 220, "y": 23, "w": 84, "h": 84, "fill": "#163039", "radius": 9},
+    {"type": "text", "id": "low-label", "x": 229, "y": 30, "w": 65, "h": 24, "text": "1% Low", "font": {"family": "Segoe UI", "size": 14, "weight": 600}, "color": "#B4C9D5", "align": "center", "verticalAlign": "middle"},
+    {"type": "text", "id": "low", "x": 226, "y": 53, "w": 72, "h": 37, "text": "{fps.low1:0}", "font": {"family": "Segoe UI", "size": 28, "weight": 600}, "color": "#73E4D4", "align": "center", "verticalAlign": "middle"},
+    {"type": "rect", "id": "chart", "x": 16, "y": 129, "w": 288, "h": 50, "fill": "#142C32", "radius": 8},
+    {"type": "sparkline", "id": "fps-trend", "x": 24, "y": 136, "w": 272, "h": 36, "source": "{fps.current}", "samples": 40, "min": 0, "max": 0, "stroke": "#73E4D4", "fill": "#255453", "lineWidth": 2},
+    {"type": "text", "id": "gpu-temp", "x": 16, "y": 188, "w": 142, "h": 34, "text": "GPU {gpu.temp.core:0'°C'}", "font": {"family": "Segoe UI", "size": 18, "weight": 600}, "color": "#F2FAFC", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu-load", "x": 165, "y": 188, "w": 139, "h": 34, "text": "负载 {gpu.load.core:0'%'}", "font": {"family": "Microsoft YaHei UI", "size": 16, "weight": 600}, "color": "#B4C9D5", "align": "right", "verticalAlign": "middle"}
+  ]
+}

@@ -1,0 +1,11 @@
+[package]
+name = "opentrcc-editor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+opentrcc-media = { path = "../media" }
+opentrcc-core = { path = "../core" }
+opentrcc-renderer = { path = "../renderer" }
+egui.workspace = true

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test host only. Load the unmodified Release binaries of the reference app. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(LegacyBin)/OpenTRCC*.dll" />
+    <Reference Include="$(LegacyBin)/SkiaSharp.dll" />
+    <Reference Include="$(LegacyBin)/Wpf.Ui*.dll" />
+  </ItemGroup>
+</Project>

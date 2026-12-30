@@ -1,0 +1,17 @@
+/target/
+/artifacts/
+/reports/
+/scripts/compare/bin/
+/scripts/compare/obj/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.log
+*.pdb
+*.tmp
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini

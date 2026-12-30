@@ -1,0 +1,10 @@
+[package]
+name = "opentrcc-fps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+opentrcc-core = { path = "../core" }
+sysinfo.workspace = true
+windows-sys.workspace = true

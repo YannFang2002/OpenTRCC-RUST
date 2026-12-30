@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "overview-320x240",
+  "name": "总览",
+  "canvas": {
+    "width": 320,
+    "height": 240,
+    "background": {
+      "kind": "gradient",
+      "colors": [
+        "#0B141D",
+        "#101F27"
+      ],
+      "angle": 90
+    }
+  },
+  "layers": [
+    {"type": "rect", "id": "cpu-card", "x": 12, "y": 12, "w": 144, "h": 150, "fill": "#122730", "radius": 10},
+    {"type": "rect", "id": "gpu-card", "x": 164, "y": 12, "w": 144, "h": 150, "fill": "#152633", "radius": 10},
+    {"type": "rect", "id": "mem-card", "x": 12, "y": 171, "w": 296, "h": 57, "fill": "#122730", "radius": 10},
+    {"type": "text", "id": "cpu", "x": 24, "y": 23, "w": 120, "h": 20, "text": "CPU", "font": {"family": "Segoe UI", "size": 15, "weight": 600}, "color": "#73E4D4", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu", "x": 176, "y": 23, "w": 120, "h": 20, "text": "GPU", "font": {"family": "Segoe UI", "size": 15, "weight": 600}, "color": "#A8CCFF", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "cpu-temp", "x": 24, "y": 48, "w": 120, "h": 42, "text": "{cpu.temp.package:0'°C'}", "font": {"family": "Segoe UI", "size": 34, "weight": 600}, "color": "#F2FAFC", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu-temp", "x": 176, "y": 48, "w": 120, "h": 42, "text": "{gpu.temp.core:0'°C'}", "font": {"family": "Segoe UI", "size": 34, "weight": 600}, "color": "#F2FAFC", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "cpu-load", "x": 24, "y": 99, "w": 120, "h": 24, "text": "负载 {cpu.load.total:0'%'}", "font": {"family": "Microsoft YaHei UI", "size": 16, "weight": 600}, "color": "#B4C9D5", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu-load", "x": 176, "y": 99, "w": 120, "h": 24, "text": "负载 {gpu.load.core:0'%'}", "font": {"family": "Microsoft YaHei UI", "size": 16, "weight": 600}, "color": "#B4C9D5", "align": "left", "verticalAlign": "middle"},
+    {"type": "bar", "id": "cpu-bar", "x": 24, "y": 135, "w": 120, "h": 6, "value": "{cpu.load.total}", "track": "#253B47", "fill": "#73E4D4", "radius": 3},
+    {"type": "bar", "id": "gpu-bar", "x": 176, "y": 135, "w": 120, "h": 6, "value": "{gpu.load.core}", "track": "#253B47", "fill": "#A8CCFF", "radius": 3},
+    {"type": "text", "id": "mem", "x": 24, "y": 184, "w": 62, "h": 32, "text": "内存", "font": {"family": "Microsoft YaHei UI", "size": 16, "weight": 600}, "color": "#B4C9D5", "align": "left", "verticalAlign": "middle"},
+    {"type": "bar", "id": "mem-bar", "x": 90, "y": 197, "w": 111, "h": 6, "value": "{mem.load}", "track": "#253B47", "fill": "#73E4D4", "radius": 3},
+    {"type": "text", "id": "mem-value", "x": 212, "y": 182, "w": 84, "h": 34, "text": "{mem.load:0'%'}", "font": {"family": "Segoe UI", "size": 28, "weight": 600}, "color": "#F2FAFC", "align": "right", "verticalAlign": "middle"}
+  ]
+}

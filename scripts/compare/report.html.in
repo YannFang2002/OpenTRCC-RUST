@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23027968'/%3E%3Cpath d='M5 20h5l3-7 4 6 4-9h6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<title>OpenTRCC 客户端对比报告 · C# 0.2.0 与 Rust 1.2.0</title>
+<style>
+:root{--paper:#f6f7f9;--card:#fff;--ink:#122336;--sub:#4b5e73;--line:#d9e0e7;--old:#526b92;--rust:#027968;--mint:#dff5ef;--note:#fbf0dd;--hint:#84500c;--rail:#eef1f6;--navy:#102537;--spot:#6de6c6;--on:#f8fcff;--shade:#bcceda;font:16px/1.7 "Segoe UI Variable Text","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){:root{--paper:#101820;--card:#17232d;--ink:#e4edf3;--sub:#abc0d1;--line:#344755;--old:#91b2eb;--rust:#62d8bb;--mint:#183c37;--note:#393221;--hint:#f2cb8e;--rail:#253543;--navy:#142d40}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}button,input{font:inherit;accent-color:var(--rust)}button,a,summary{cursor:pointer}a{text-decoration:none;color:inherit}button{border:0;background:none;color:inherit;padding:0}a:hover,summary:hover{color:var(--rust)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}h1,h2,h3,p,ul,figure{margin:0}b,strong{font-weight:650}h1,h2,h3{line-height:1.3;letter-spacing:-.02em}h1{font-size:clamp(31px,4.2vw,51px);font-weight:670}h2{font-size:clamp(24px,3vw,31px)}h3{font-size:19px}p+p{margin-top:10px}p,li,td,th{overflow-wrap:anywhere}small,.small{font-size:13px;color:var(--sub)}.wrap{width:min(1160px,92%);margin:auto}.row,.head,header .wrap,.nav,.mark,.switch,.legend,.line,figcaption{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.head,header .wrap,figcaption{justify-content:space-between}header{background:var(--card);border-bottom:1px solid var(--line)}header .wrap{min-height:70px;padding:12px 0}.mark{font-weight:750;font-size:20px;letter-spacing:-.6px;gap:10px}.mark svg{width:34px;color:var(--rust)}.nav{gap:26px;font-size:14px;color:var(--sub);font-weight:550}.nav button{padding:5px 14px;border:1px solid var(--line);border-radius:8px}.nav button:hover{background:var(--rail)}main{padding:30px 0 60px}.hero{background:var(--navy);color:var(--on);display:grid;grid-template-columns:1.65fr 1fr;gap:32px;align-items:center;padding:44px 48px;border-radius:20px}.hero p{color:#dce7ec;font-size:16px;max-width:650px;margin-top:18px}.over{font:600 12px/1.5 Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--spot);margin-bottom:15px}.hero-side{border-left:1px solid #385064;padding:7px 0 7px 36px}.hero-side span{font-size:14px;color:var(--shade)}.hero-side b{display:block;color:var(--spot);font-size:clamp(46px,5vw,70px);line-height:1.22;font-weight:620;letter-spacing:-.04em}.hero-side .track{height:7px;margin:15px 0 10px;background:#526a80}.hero-side .track i{background:var(--spot)}.hero-side .readout{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--on)}section{margin-top:48px;scroll-margin-top:24px}.topic{display:flex;gap:14px;align-items:baseline}.num{font:600 15px/1.4 Consolas,monospace;letter-spacing:.03em;color:var(--rust)}.lead{margin:9px 0 19px;color:var(--sub);font-size:15px}.box{padding:26px 30px;background:var(--card);border:1px solid var(--line);border-radius:15px;min-width:0}.box+.box,.box+.grid,.grid+.box,details+.box,.box+details,.grid+details{margin-top:16px}.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}.grid>.box{margin:0}.box p,.box li,details li{font-size:15px}.box p,.box ul{margin-top:12px}.sub{color:var(--sub)}.mint{background:var(--mint);color:var(--rust);font-size:13px;border-radius:6px;padding:3px 9px;font-weight:600}.warn{background:var(--note);color:var(--hint);font-size:14px;padding:14px 18px;border-radius:10px;margin-top:20px}.switch{background:var(--rail);padding:4px;gap:2px;border-radius:10px;font-size:14px}.switch button{padding:6px 14px;color:var(--sub);border-radius:7px}.switch button:hover{color:var(--ink)}.switch button[aria-pressed=true]{font-weight:650;color:var(--ink);background:var(--card);box-shadow:0 1px 4px #13273720}.legend{font-size:14px;color:var(--sub);gap:18px}.swatch{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:3px;margin-right:6px}.old{background:var(--old)}.new{background:var(--rust)}.accent{color:var(--rust)}.track{height:12px;border-radius:4px;background:var(--rail);overflow:hidden}.track i{display:block;border-radius:inherit;height:100%}.barpair{display:grid;grid-template-columns:116px 1fr 100px;gap:24px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.barpair:first-child{border-top:0}.barpair>strong{font-size:16px}.barpair>div{min-width:0}.barpair .line{display:grid;grid-template-columns:1fr 64px;text-align:right;gap:12px;font-size:14px}.barpair .line+.line{margin-top:4px}.benefit{text-align:right;color:var(--rust);font-size:21px;font-weight:650}.benefit small{display:block;font-weight:400;font-size:12px}.metrics{margin-top:14px}.numbers{font-weight:650;font-size:24px;line-height:1.5;color:var(--rust);margin-top:10px}.spacer{margin-top:20px}.foot{font-size:13.5px!important;color:var(--sub);margin-top:14px}.wide{overflow-x:auto}.wide table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;line-height:1.65}.wide td,.wide th{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.wide tr:last-child td{border:0}.wide th{font-size:13px;font-weight:550;color:var(--sub)}.wide td:first-child,.wide th:first-child{text-align:left;padding-left:0}.wide td:last-child,.wide th:last-child{padding-right:0}.wide td:first-child{font-weight:600}.wide td.accent{font-weight:650}details{border-top:1px solid var(--line);padding-top:15px;margin-top:17px}summary{font-size:15px;font-weight:600}details[open] summary{margin-bottom:14px}li+li{margin-top:7px}ul{padding-left:20px}.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:15px}.shots figure{min-width:0}.shots figure button{display:block;width:100%;border-radius:10px;overflow:hidden;cursor:zoom-in;line-height:0;background:var(--rail)}img{width:100%;display:block;height:auto}.shots figure button:hover{outline:3px solid var(--rust);outline-offset:2px}figcaption{font-size:14px;font-weight:600;padding-bottom:10px}figcaption small{font-weight:400}.screen-note{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.screen-note strong{font-size:34px}.mini{grid-template-columns:1fr 1fr;max-width:660px;margin:24px auto 20px}.mini img{max-width:320px;margin:auto}.check{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}.check input{height:17px;width:17px}.showcase{margin-top:18px}.matrix{display:grid;grid-template-columns:15% 34% 38% 13%;font-size:14px;line-height:1.75}.matrix>div{display:contents}.matrix span{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.matrix span:first-child{font-weight:620}.matrix span:last-child{color:var(--sub);font-size:13px;padding-right:0;text-align:right}.matrix>div:first-child span{font-size:13px;color:var(--sub);font-weight:550}.matrix>div:last-child span{border:0}.matrix strong{display:none}.method{margin-bottom:12px}.meta{font:13px/1.8 Consolas,monospace;overflow-wrap:anywhere;color:var(--sub);padding:14px 0 0}.end{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}dialog{width:min(95vw,1530px);background:var(--card);color:var(--ink);padding:14px;border:1px solid var(--line);border-radius:14px;max-height:95vh}dialog::backdrop{background:#030911c9}dialog img{max-height:80vh;object-fit:contain}dialog .head{padding:0 2px 10px}dialog button{font-size:15px;padding:5px 13px;background:var(--rail);border-radius:7px}
+@media(max-width:920px){.hero{padding:34px 30px;gap:22px;grid-template-columns:1.4fr 1fr}.hero-side{padding-left:22px}.box{padding:22px}.nav{gap:16px}.matrix{grid-template-columns:16% 33% 37% 14%}}
+@media(max-width:740px){main{padding:18px 0 30px}.wrap{width:93%}.nav{gap:16px}.nav button{display:none}.hero,.shots:not(.mini),.grid{grid-template-columns:1fr}.hero{padding:26px 22px;gap:22px;border-radius:15px}.hero p{font-size:15px}.hero-side{border-left:0;border-top:1px solid #385064;padding:16px 0 0}.hero-side b{font-size:44px}.hero-side .track{margin-top:8px}.box{padding:17px}.barpair{grid-template-columns:1fr 90px;gap:6px}.barpair>div:nth-child(2){grid-column:1/-1;grid-row:2}.benefit{font-size:17px}.benefit small{display:none}.barpair .line{font-size:13px;grid-template-columns:1fr 54px}.switch button{padding:7px 10px}.matrix{display:block}.matrix>div:first-child{display:none}.matrix>div{display:grid;grid-template-columns:1fr auto;padding:13px 0;border-bottom:1px solid var(--line);gap:7px}.matrix span{border:0;padding:0;grid-column:1/-1}.matrix span:first-child{grid-column:1;font-size:16px}.matrix span:last-child{grid-column:2;grid-row:1}.matrix strong{display:inline;font-size:13px;margin-right:8px;color:var(--sub)}.matrix span:nth-child(3) strong{color:var(--rust)}section{margin-top:34px}.mini{gap:10px}.mini small{display:none}.topic{gap:8px}.lead{margin-bottom:13px}.screen-note{padding:14px}.wide{font-size:13px}.swatch{height:9px;width:9px}.end{flex-wrap:wrap;gap:8px}}
+@media(max-width:420px){.nav{gap:12px}.hero{padding:22px 18px}.box{padding:14px}.switch button{padding:7px 9px}.over{font-size:11px}.legend{gap:10px;font-size:13px}.mini{grid-template-columns:1fr}.mini img{max-width:100%}.nav a{font-size:13px}.wide td,.wide th{padding:10px 8px}}
+@media print{body{background:white;color:black}.wrap{width:100%}.nav,.switch,.check,dialog,.end a{display:none}.box,.hero,.shots,table,.matrix>div{break-inside:avoid}.hero{background:#102537!important;print-color-adjust:exact}.track,.swatch{print-color-adjust:exact}.box{padding:12px}section{margin-top:22px}details{display:block}.wide{overflow:visible}.wide td,.wide th{padding:6px 5px;font-size:11px}.hero-side{padding-left:20px}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap"><a class="mark" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.15" aria-hidden="true"><rect x="2" y="3" width="28" height="25" rx="6"/><path d="M6 20h4l3-7 4 6 4-9h5" stroke-linejoin="round"/></svg>OpenTRCC</a><nav class="nav" aria-label="报告索引"><a href="#desktop">桌面性能</a><a href="#frames">帧处理</a><a href="#ui">界面</a><a href="#features">功能</a><a href="#method">方法</a><button id="print">打印报告</button></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="over">2026.12.30　/　Windows x64　/　同机实测</div><h1>OpenTRCC 客户端对比</h1><p><b>C# 0.2.0　与　Rust 1.2.0</b></p><p>Rust 在四个桌面场景都更省内存，四套主题的离线帧耗时降低 <b id="range"></b>。传感器覆盖和小窗口布局仍有差距，建议先用新版预览、编辑，保留原版供真机回退。</p></div>
+<div class="hero-side"><span>收回托盘后 · Rust 比 C# 少用的工作集</span><b id="save"></b><div class="track"><i id="remain"></i></div><div class="readout" id="hero-memory"></div><div class="small" style="margin-top:8px;color:var(--shade)">均未推送，三轮观测中位数</div></div></div>
+<section id="desktop"><h2 class="topic"><span class="num">01</span>桌面内存与 CPU</h2><p class="lead">每轮从托盘启动，依次打开概览、编辑器，再收回托盘。每阶段 8 秒，内存取最后 4 秒的中位数，再汇总三轮。</p>
+<div class="box"><div class="head"><div class="legend"><span><i class="swatch old"></i>C# 0.2.0</span><span><i class="swatch new"></i>Rust 1.2.0</span><span id="unit"></span></div><div id="metric" class="switch" role="group" aria-label="选择资源指标"></div></div>
+<div class="metrics" id="bars" aria-live="polite"></div><p class="foot" id="metric-note"></p><div class="warn" id="foot"></div>
+<details><summary>三轮波动范围、CPU 与句柄</summary><div id="resource-table" class="wide"></div><p class="foot" id="cpu-note"></p><p id="first" class="foot"></p></details></div>
+<div class="grid"><div class="box"><h3>升级 Rust 后的内存变化</h3><div class="numbers" id="edit-delta"></div><p id="previous"></p></div><div class="box"><h3>Windows x64 压缩包</h3><div class="numbers" id="package-size"></div><p>C# 自包含包附带 .NET 运行时、符号和 PresentMon。Rust 包含客户端、Probe、PresentMon、PawnIO 模块、主题和文档。直接比较时需考虑包内组件差异。</p></div></div></section>
+<section id="frames"><h2 class="topic"><span class="num">02</span>同主题绘制与 RGB565 编码</h2><p class="lead">同一份 320 × 240 主题和样例数据。每轮预热 100 帧、计时 1,000 帧。均值和 P95 分别取五轮中位数，单位为 ms，越低越好。</p>
+<div class="box"><div class="wide" id="frame-table"></div><p class="foot">P95 表示该轮有 95% 的帧在对应耗时内完成。计时覆盖绘制、帧头、旋转、抖动和编码，未计 USB 传输、PNG 导出与采集。</p><details><summary>展开各轮平均耗时</summary><div id="rounds" class="wide"></div></details></div>
+<div class="box"><div class="head"><h3>相同内容的实际画面</h3><div id="themes" class="switch" role="group" aria-label="选择小屏主题"></div></div><div id="panels" class="shots mini"></div><p id="pixel-note" aria-live="polite"></p><p class="foot">以上是两端各自的离线渲染结果。另将相同的 Rust 输出像素交给两个编码器，四组 PM53 帧包均逐字节一致，每组 154,112 字节。</p></div>
+<div class="box"><div class="head"><h3>120 秒视频帧序列循环</h3><span class="mint">仅 Rust · 模拟传输</span></div><div id="video-table" class="wide spacer"></div><p id="video-note"></p><p class="foot" id="video-memory"></p></div></section>
+<section id="ui"><h2 class="topic"><span class="num">03</span>界面与操作路径</h2><p class="lead">同机 125% 缩放。左侧为 WPF 窗口，右侧为 Rust 客户区。可点击原图放大，按 Esc 返回。</p>
+<div class="box"><div class="head"><div class="switch" id="pages" role="group" aria-label="选择界面"></div><label class="check"><input id="compact" type="checkbox">Rust 紧凑布局</label></div><div class="shots showcase" id="shots"></div><p id="page-note" aria-live="polite"></p><p id="screen-note" class="foot"></p></div></section>
+<section id="features"><h2 class="topic"><span class="num">04</span>功能覆盖与实际缺口</h2><p class="lead">可识别的主题绑定、能取得的实时数据，以及经过真机验证的效果，分开判断。</p>
+<div class="grid"><div class="box"><h3>传感器有值项 · 排除 fps.*</h3><div class="numbers" id="sensor-count"></div><p id="sensor-note"></p><p class="foot" id="source-note"></p><details><summary>查看两端同名的 ID</summary><div id="same-ids" class="wide"></div></details></div><div class="box"><h3>本机原版主题迁移</h3><div id="migration-count" class="numbers"></div><p id="migration-note"></p><p class="foot" id="binding-note"></p><details><summary>查看十种绑定与本次状态</summary><div id="bindings" class="wide"></div></details></div></div>
+<div class="box"><div class="matrix" id="matrix"></div></div></section>
+<section id="method"><h2 class="topic"><span class="num">05</span>测试范围与替换建议</h2><p class="lead" id="platform"></p><div class="box"><h3>保留原版，先验证真实设备和游戏场景</h3><ul><li><b>面板与连接</b>　安排独占测试窗口，检查 PM53 握手、方向、色阶、静态保活、拔插重连和连续推送。模拟帧数无法证明 USB 吞吐量。</li><li><b>实时数据</b>　在有权限的环境核验 CPU 温度和功耗。用同一游戏、进程与交换链对照 FPS 和 1% Low，补测多 GPU 与 lhm.* 旧绑定。</li><li><b>界面与稳定性</b>　继续验证小窗口、键盘可达性、高 DPI、常用编辑动作耗时及长时间运行。当前截图仅用于比较可见功能与布局。</li></ul>
+<details><summary>方法、样本边界与版本校验</summary><ul id="method-notes"></ul><div id="identity" class="meta"></div></details></div></section>
+<div class="end"><span>OpenTRCC　/　客户端对比报告　·　2026-12-30</span><a href="#top">回到顶部 ↑</a></div>
+</main><dialog id="zoom" aria-labelledby="zoom-title"><div class="head"><strong id="zoom-title"></strong><button id="close">关闭 ×</button></div><img id="detail" alt="放大的界面"></dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), put=(id,v)=>{$(id).textContent=v}, d=JSON.parse($('data').textContent);
+const {csharp:a,rust:r}=d.desktop, p=d.package, m=p.migration, s=d.sensors, v=d.video, f=d.frames, prev=d.previous;
+$('detail').src=d.images['rust-screen-page-0'];
+const entries=Object.entries, num=(x,k=2)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k,useGrouping:false}), pct=x=>num(x,1)+'%', int=x=>x.toLocaleString('en-US'), mi=x=>num(x/1048576);
+function table(id,header,items,highlight=[]){
+ const t=document.createElement('table'),head=t.createTHead().insertRow(),body=t.createTBody();
+ for(const h of header){let cell=document.createElement('th');cell.textContent=h;cell.scope='col';head.append(cell)}
+ for(const row of items){const tr=body.insertRow();row.forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(highlight.includes(i))td.className='accent'})}
+ $(id).replaceChildren(t)
+}
+function controls(id, options, render){
+ const parent=$(id), buttons=[];
+ function select(idx){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===idx?'true':'false'));render(entries(options)[idx][0])}
+ entries(options).forEach(([k,name],i)=>{const btn=document.createElement('button');btn.textContent=name;btn.type='button';btn.onclick=()=>select(i);parent.append(btn);buttons.push(btn)});select(0)
+}
+function shot(key,title,caption){
+ const fig=document.createElement('figure'), cap=document.createElement('figcaption'), note=document.createElement('small');
+ cap.textContent=title;note.textContent=caption;cap.append(note);
+ const btn=document.createElement('button'),img=document.createElement('img');img.src=d.images[key];img.alt=title+' · '+caption;btn.setAttribute('aria-label','放大 '+img.alt);btn.append(img);
+ btn.onclick=()=>{put('zoom-title',img.alt);$('detail').src=img.src;$('detail').alt=img.alt;$('zoom').showModal()};fig.append(cap,btn);return fig
+}
+$('close').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};$('print').onclick=()=>window.print();
+const savings=Object.values(f).map(t=>t.mean_ms_pct);
+put('range',pct(Math.min(...savings))+'–'+pct(Math.max(...savings)));
+put('save',pct(d.reductions.hidden.ws_mib));$('remain').style.width=(100-d.reductions.hidden.ws_mib)+'%';
+['C#　'+num(a.hidden.ws_mib)+' MiB','Rust　'+num(r.hidden.ws_mib)+' MiB'].forEach(label=>{const item=document.createElement('bdi');item.textContent=label;$('hero-memory').append(item)});
+put('foot',d.foot);
+const metrics={ws_mib:'工作集',private_mib:'私有提交',handles:'句柄数'};
+controls('metric',metrics,key=>{
+ const handles=key==='handles', scale=Math.max(...Object.keys(d.phases).flatMap(x=>[a[x][key],r[x][key]]));
+ put('unit',handles?'个':'MiB');
+ $('bars').replaceChildren(...entries(d.phases).map(([id,label])=>{
+  const el=document.createElement('div');el.className='barpair';
+  const rows=[a[id][key],r[id][key]].map((n,i)=>'<div class="line"><div class="track"><i class="'+(i?'new':'old')+'" style="width:'+n/scale*100+'%"></i></div><span aria-label="'+(i?'Rust ':'C# ')+num(n,handles?0:2)+'">'+num(n,handles?0:2)+'</span></div>').join('');
+  el.innerHTML='<strong>'+label+'</strong><div>'+rows+'</div><div class="benefit">−'+pct(d.reductions[id][key])+'<small>相对 C#</small></div>';return el
+ }));
+ put('metric-note',({ws_mib:'工作集表示驻留在物理内存中的页，包含共享页。收起后 Rust 比 C# 少占 '+num(a.hidden.ws_mib-r.hidden.ws_mib)+' MiB。',private_mib:'私有提交是进程独占的已提交内存，其中部分可能未驻留。它与工作集不能相加。',handles:'句柄数反映进程打开的系统对象数量。句柄类型不同，不能直接换算成内存。'})[key])
+});
+function span(x){return x.map(n=>num(n)).join('–')}
+table('resource-table',['场景','C# 工作集范围','Rust 工作集范围','C# CPU','Rust CPU','C# 句柄','Rust 句柄'],entries(d.phases).map(([k,l])=>[l,span(a[k].ws_mib_range),span(r[k].ws_mib_range),num(a[k].cpu_pct,3)+'%',num(r[k].cpu_pct,3)+'%',a[k].handles,r[k].handles]),[2,4,6]);
+put('cpu-note','范围为三轮工作集中位数的最小值和最大值，单位 MiB。'+d.notes[1]);
+put('first','进程创建到首条托盘采样的中位数为 C# '+num(a['cold-tray'].first_ms)+' ms、Rust '+num(r['cold-tray'].first_ms)+' ms。首次运行波动大，采样位置也有区别，不能据此判定首窗可操作时间。');
+put('edit-delta','编辑器 +'+num(r.editor.ws_mib-prev.editor.ws_mib)+' MiB');
+put('previous','从 1.1.0 的 '+num(prev.editor.ws_mib)+' 增至 '+num(r.editor.ws_mib)+' MiB。新版恢复实时采集、补充传感器目录，未拆分各项开销。收起后也增加 '+num(r.hidden.ws_mib-prev.hidden.ws_mib)+' MiB。极光模拟阶段帧处理 P95 从 '+num(prev.animation.frame_p95_ms,3)+' 降到 '+num(r.animation.frame_p95_ms,3)+' ms。前版仅一轮，供参考。');
+put('package-size','C# '+mi(d.reference.size)+' · Rust '+mi(p.archive_bytes)+' MiB');
+table('frame-table',['主题','C# 均值','Rust 均值','均值降幅','C# P95','Rust P95','P95 降幅'],entries(d.themes).map(([key,label])=>{let t=f[key];return [label,num(t.csharp.mean_ms,4),num(t.rust.mean_ms,4),pct(t.mean_ms_pct),num(t.csharp.p95_ms,4),num(t.rust.p95_ms,4),pct(t.p95_ms_pct)]}),[2,3,5,6]);
+table('rounds',['主题 / 客户端','第 1 轮','第 2 轮','第 3 轮','第 4 轮','第 5 轮'],entries(d.themes).flatMap(([k,l])=>['csharp','rust'].map(e=>[l+' · '+(e==='rust'?'Rust':'C#'),...f[k][e].means.map(n=>num(n,4))])));
+controls('themes',d.themes,key=>{
+ const name=key+'-320x240-',item=f[key];$('panels').replaceChildren(shot(name+'csharp','C# · '+d.themes[key],'320 × 240'),shot(name+'rust','Rust · '+d.themes[key],'320 × 240'));
+ put('pixel-note','对应第 1,000 帧。RGB 各通道的平均绝对差为 '+num(item.mae)+' / 255，任一通道差值大于 16 的像素占 '+num(item.over16_pct)+'%。差异主要可见于文字和渐变。该阈值只用于描述像素差异。')
+});
+table('video-table',['源序列','渲染帧数','模拟发送','帧处理 P95','全机 CPU','采样最高工作集'],[['600 帧 · 20 fps',int(v.rendered),int(v.sent),num(v.frame_p95_ms,3)+' ms',num(v.cpu_pct,3)+'%',num(v.ws_high)+' MiB']],[3]);
+put('video-note','320 × 180 JPEG 序列中有 '+d.env.video.adjacent_same+' 对相邻文件内容相同。渲染 '+num(v.rendered_s)+' 帧/秒，去重等处理后模拟发送 '+num(v.sent_s)+' 帧/秒。两项之差不能直接算作丢帧。');
+put('video-memory','前后各 10 秒的工作集中位数为 '+num(v.start.ws_mib)+' → '+num(v.end.ws_mib)+' MiB，私有提交为 '+num(v.start.private_mib)+' → '+num(v.end.private_mib)+' MiB，句柄为 '+v.start.handles+' → '+v.end.handles+'。样本时长有限，未验证长时间稳定性。');
+const pages={overview:'概览',themes:'主题库',editor:'编辑器',settings:'设置',sensors:'传感器',logs:'运行日志'},pageNum={overview:0,themes:1,editor:2,sensors:3,settings:4,logs:5};
+const notes={overview:'原版在停推时保留启动入口。Rust 可以直接查看主题、资源趋势和缺失读数，截图使用安全预览模式，推送按钮被禁用。',themes:'原版将操作集中在下方。Rust 在每张主题卡片上提供应用、编辑和复制，也支持搜索及动静分类。',editor:'两端都采用图层、画布、属性三栏结构。原版默认用样例，Rust 默认实时并标出缺读数项。日期、温度等预览值不可用于判断传感器准确性。',settings:'原版显示现有计划任务及诊断区。Rust 将启动项独立，支持从窗口选进程、指定优先显卡和预演主题迁移。',sensors:'原版的传感器页面未取得可用截图，左侧只列实测数据，未模拟原版界面。Rust 展示数据来源、可用状态、当前值和绑定 ID。',logs:'原版从设置里的诊断区复制信息或打开日志目录。Rust 增加独立日志页，支持搜索本次记录并查看内存与句柄。'};
+let page='overview';
+function showPage(key){page=key;const compact=$('compact').checked,name=pages[key];let left;
+ if(key==='sensors'){
+   left=document.createElement('div');left.className='screen-note';left.innerHTML='<h3>C# · 全量采集快照</h3><p class="accent"><strong>'+s.csharp.read+' / '+s.csharp.nonfps+'</strong> 项有值</p><p>排除 fps.* 后的结果。通过原版 DisplayService 请求传感器目录和快照采集。</p><p class="sub">本页没有可靠的原版截图。</p>'
+ }else{left=shot('wpf-'+(key==='logs'?'settings':key),'C# · '+(key==='logs'?'设置中的诊断':name),'WPF 窗口')}
+ $('shots').replaceChildren(left,shot((compact?'compact':'rust-screen')+'-page-'+pageNum[key],'Rust · '+name,compact?'860 × 560 紧凑布局':'1180 × 780 内容区'));
+ put('page-note',notes[key]);put('screen-note',compact?'紧凑截图关闭了硬件遥测，较少的实时值来自运行参数。图标导航节省了宽度，长页面需要滚动。':'原版声明的最小窗口为 758 × 535，Rust 最小内容区为 860 × 560，均为逻辑尺寸。两端窗口边框和截图时间不同。')}
+controls('pages',pages,showPage);$('compact').onchange=()=>showPage(page);
+put('sensor-count','C# '+s.csharp.read+' / '+s.csharp.nonfps+'　Rust '+s.rust.read+' / '+s.rust.nonfps);
+put('sensor-note','两端有 '+s.ids.length+' 个同名 ID，其中 '+s.available.length+' 个两端都有值。C# 的 '+s.csharp.lhm+' 个 lhm.* 描述涵盖 CPU、多个 GPU 和物理存储。Rust 的 3 个逻辑盘共 '+s.rust.disk_io+' 项新增 I/O 数据有值，ADLX 正常。');
+put('source-note','含内部状态的原始计数为 C# '+s.csharp.available+'/'+s.csharp.total+'、Rust '+s.rust.available+'/'+s.rust.total+'。命名、数据源和粒度不同，不能当作独立硬件数量。普通权限下 PawnIO 返回 0x80070005。');
+const readout=e=>e?'有值':'缺失';
+table('same-ids',['非 FPS 绑定','C#','Rust'],s.ids.map(id=>[id,readout(d.availability.csharp.includes(id)),readout(d.availability.rust.includes(id))]));
+put('migration-count',m.total+' / '+m.total+' 套生成标准帧包');
+put('migration-note','解压包导入 '+m.imported+' 套，复用 '+m.skipped+' 套内置主题。复制 '+int(m.files)+' 个素材文件，共 '+mi(m.bytes)+' MiB，导入错误 '+m.errors+' 个。'+m.animated+' 套标记为动态，其中包含 '+m.sequences+' 个视频帧序列。');
+put('binding-note','8 个传感器绑定和 2 个时钟字段均能识别。CPU 封装温度和三个帧率绑定本次缺值。首帧成功并不能证明每个动画及每项数据都与原版一致。');
+table('bindings',['绑定','Rust 本轮状态'],m.bindings.map(id=>[id,['date','time'].includes(id)?'内置时钟':id.startsWith('fps.')?'未启动采集':s.missing.includes(id)?'无读数':'有值']));
+const head=['功能','C# 0.2.0','Rust 1.2.0','依据'];
+[head,...d.features].forEach((items,k)=>{const row=document.createElement('div');items.forEach((str,i)=>{const cell=document.createElement('span');if(k&&[1,2].includes(i)){const label=document.createElement('strong');label.textContent=head[i];cell.append(label)}cell.append(str);row.append(cell)});$('matrix').append(row)});
+put('platform',d.method);[...d.notes,'Rust 工作区 '+d.tests+' 项测试通过。发布包检查覆盖 doctor、主题渲染与六页启动。PresentMon 样例回放只含 '+p.replay_frames+' 条帧记录，约 '+num(p.replay_current)+' FPS，样本不足以计算 1% Low。'].forEach(t=>{let li=document.createElement('li');li.textContent=t;$('method-notes').append(li)});
+[d.manifest.legacy,'Rust '+p.version+' ZIP SHA256　'+p.archive_sha256,'C# '+d.reference.version.slice(0,5)+' ZIP SHA256　'+d.reference.sha256].forEach(t=>{const block=document.createElement('div');block.textContent=t;$('identity').append(block)});
+</script>
+</body>
+</html>

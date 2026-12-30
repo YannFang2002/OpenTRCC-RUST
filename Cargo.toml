@@ -1,0 +1,83 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/protocol",
+    "crates/devices",
+    "crates/sensors",
+    "crates/fps",
+    "crates/renderer",
+    "crates/media",
+    "crates/runtime",
+    "crates/platform",
+    "crates/editor",
+    "crates/app",
+    "crates/probe",
+]
+
+[workspace.package]
+version = "1.2.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+sha2 = "0.10"
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+arc-swap = "1.7"
+crossbeam-channel = "0.5"
+clap = { version = "4.5", features = ["derive"] }
+tempfile = "3.19"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Power",
+    "Win32_System_WindowsProgramming",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Wdk_System_SystemInformation",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_Display",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_System_Registry",
+] }
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+] }
+sysinfo = "0.33.1"
+pawnio-rs = "0.1.0"
+adlx-lite = "1.0.0"
+tiny-skia = "0.11.4"
+ab_glyph = "0.2.33"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "ico"] }
+egui = "0.31.1"
+egui-winit = { version = "0.31.1", default-features = false, features = ["clipboard"] }
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+memmap2 = "0.9.12"
+gif = "0.14.2"
+tray-icon = "0.21.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 2

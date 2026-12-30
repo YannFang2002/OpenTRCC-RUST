@@ -1,0 +1,11 @@
+Application,ProcessID,SwapChainAddress,MsBetweenPresents,QPCTime,PresentID,VidPnSourceID,FrameType,MsUntilDisplayed
+Game.exe,4321,0x1,16.667,100000000,1,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,100166670,2,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,100333340,3,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,100500010,4,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,100666680,5,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,100833350,6,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,101000020,7,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,101166690,8,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,101333360,9,0,Hardware:Legacy,1.1
+Game.exe,4321,0x1,16.667,101500030,10,0,Hardware:Legacy,1.1

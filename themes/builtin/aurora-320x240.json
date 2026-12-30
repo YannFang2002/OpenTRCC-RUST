@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "aurora-320x240",
+  "name": "极光",
+  "canvas": {
+    "width": 320,
+    "height": 240,
+    "background": {
+      "kind": "procedural",
+      "preset": "aurora",
+      "speed": 0.55,
+      "colors": [
+        "#06151C",
+        "#287D87",
+        "#5B58A4",
+        "#2ACBBB"
+      ],
+      "dim": 0.15
+    }
+  },
+  "layers": [
+    {"type": "rect", "id": "north", "x": 0, "y": 0, "w": 320, "h": 76, "fill": "#071820", "radius": 0},
+    {"type": "rect", "id": "south", "x": 0, "y": 168, "w": 320, "h": 72, "fill": "#091B25", "radius": 0},
+    {"type": "text", "id": "time", "x": 16, "y": 11, "w": 288, "h": 56, "text": "{time:HH:mm}", "font": {"family": "Segoe UI", "size": 46, "weight": 700}, "color": "#F2FAFC", "align": "center", "verticalAlign": "middle"},
+    {"type": "text", "id": "cpu", "x": 24, "y": 179, "w": 128, "h": 19, "text": "CPU", "font": {"family": "Segoe UI", "size": 14, "weight": 600}, "color": "#73E4D4", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu", "x": 166, "y": 179, "w": 130, "h": 19, "text": "GPU", "font": {"family": "Segoe UI", "size": 14, "weight": 600}, "color": "#A8CCFF", "align": "right", "verticalAlign": "middle"},
+    {"type": "text", "id": "cpu-temp", "x": 24, "y": 198, "w": 135, "h": 31, "text": "{cpu.temp.package:0'°C'}", "font": {"family": "Segoe UI", "size": 28, "weight": 600}, "color": "#F2FAFC", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu-temp", "x": 160, "y": 198, "w": 136, "h": 31, "text": "{gpu.temp.core:0'°C'}", "font": {"family": "Segoe UI", "size": 28, "weight": 600}, "color": "#F2FAFC", "align": "right", "verticalAlign": "middle"}
+  ]
+}

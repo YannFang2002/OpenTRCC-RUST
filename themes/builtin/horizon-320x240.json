@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "horizon-320x240",
+  "name": "地平线",
+  "canvas": {
+    "width": 320,
+    "height": 240,
+    "background": {
+      "kind": "gradient",
+      "colors": [
+        "#100E24",
+        "#261D43",
+        "#784468",
+        "#F39853",
+        "#1D2332"
+      ],
+      "angle": 90
+    }
+  },
+  "layers": [
+    {"type": "rect", "id": "sky", "x": 0, "y": 0, "w": 320, "h": 106, "fill": "#151528", "radius": 0},
+    {"type": "rect", "id": "ground", "x": 0, "y": 168, "w": 320, "h": 72, "fill": "#191B2A", "radius": 0},
+    {"type": "rect", "id": "line", "x": 0, "y": 154, "w": 320, "h": 2, "fill": "#EFA875", "radius": 0},
+    {"type": "text", "id": "time", "x": 16, "y": 11, "w": 288, "h": 60, "text": "{time:HH:mm}", "font": {"family": "Segoe UI", "size": 48, "weight": 700}, "color": "#F2FAFC", "align": "center", "verticalAlign": "middle"},
+    {"type": "text", "id": "date", "x": 16, "y": 77, "w": 288, "h": 21, "text": "{date:yyyy-MM-dd}", "font": {"family": "Segoe UI", "size": 15, "weight": 600}, "color": "#ECD7E8", "align": "center", "verticalAlign": "middle"},
+    {"type": "text", "id": "cpu", "x": 24, "y": 179, "w": 128, "h": 19, "text": "CPU", "font": {"family": "Segoe UI", "size": 14, "weight": 600}, "color": "#F4C59E", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu", "x": 166, "y": 179, "w": 130, "h": 19, "text": "GPU", "font": {"family": "Segoe UI", "size": 14, "weight": 600}, "color": "#F4C59E", "align": "right", "verticalAlign": "middle"},
+    {"type": "text", "id": "cpu-temp", "x": 24, "y": 198, "w": 135, "h": 31, "text": "{cpu.temp.package:0'°C'}", "font": {"family": "Segoe UI", "size": 28, "weight": 600}, "color": "#F2FAFC", "align": "left", "verticalAlign": "middle"},
+    {"type": "text", "id": "gpu-temp", "x": 160, "y": 198, "w": 136, "h": 31, "text": "{gpu.temp.core:0'°C'}", "font": {"family": "Segoe UI", "size": 28, "weight": 600}, "color": "#F2FAFC", "align": "right", "verticalAlign": "middle"}
+  ]
+}
